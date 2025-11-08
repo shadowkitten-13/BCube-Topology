@@ -1,0 +1,16 @@
+## Purple Flow 4
+# Assign IP addresses
+h60 ifconfig h60-eth0 10.0.4.1/24 up
+h61 ifconfig h61-eth0 10.0.4.2/24 up
+
+# Configure Flow on S06
+sh ovs-ofctl add-flow s06 "priority=100,in_port=1,actions=output:2"
+sh ovs-ofctl add-flow s06 "priority=100,in_port=2,actions=output:1"
+
+# Ping
+h60 ping -c 5 10.0.4.2
+h61 ping -c 5 10.0.4.1
+
+#iperf
+h61 iperf -s &
+h60 iperf -c 10.0.4.2

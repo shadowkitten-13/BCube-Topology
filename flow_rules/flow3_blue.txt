@@ -1,0 +1,16 @@
+## Blue Flow 3
+# Assign IP addresses
+h20 ifconfig h20-eth1 10.0.3.1/24 up
+h30 ifconfig h30-eth1 10.0.3.2/24 up
+
+# Configure Flow on S12
+sh ovs-ofctl add-flow s12 "priority=100,in_port=1,actions=output:2"
+sh ovs-ofctl add-flow s12 "priority=100,in_port=2,actions=output:1"
+
+# Ping
+h20 ping -c 5 10.0.3.2
+h30 ping -c 5 10.0.3.1
+
+#iperf
+h30 iperf -s &
+h20 iperf -c 10.0.3.2

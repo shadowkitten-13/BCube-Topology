@@ -1,0 +1,22 @@
+## Red Flow 1
+# Assign IP addresses
+h00 ifconfig h00-eth3 10.0.1.1/24 up
+h40 ifconfig h40-eth3 10.0.1.2/24 up
+
+# Configure Flow on S30
+sh ovs-ofctl add-flow s30 "priority=100,in_port=1,actions=output:2"
+sh ovs-ofctl add-flow s30 "priority=100,in_port=2,actions=output:1"
+
+# Delete Flow
+sh ovs-ofctl del-flows s30
+
+# Check flows
+sh ovs-ofctl dump-flows s30
+
+# Ping
+h00 ping -c 5 10.0.1.2
+h40 ping -c 5 10.0.1.1
+
+#iperf
+h40 iperf -s &
+h00 iperf -c 10.0.1.2

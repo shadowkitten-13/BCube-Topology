@@ -1,0 +1,26 @@
+## Green Flow 2
+# Need Flow 1 to be Configured Already
+# Configure IP Forwarding (Router not Bridge)
+h40 sysctl -w net.ipv4.ip_forward=1
+
+# Assign IP addresses
+h40 ifconfig h40-eth1 10.0.2.2/24 up
+h50 ifconfig h50-eth1 10.0.2.3/24 up
+
+# Adds Static Route to the Routing Tables
+h00 route add -net 10.0.2.0/24 gw 10.0.1.2
+h50 route add -net 10.0.1.0/24 gw 10.0.2.2
+
+# Configure Flow on S14
+sh ovs-ofctl add-flow s14 "priority=100,in_port=1, actions=output:2"
+sh ovs-ofctl add-flow s14 "priority=100,in_port=2, actions=output:1"
+
+# Ping
+h40 ping -c 5 10.0.2.3
+h00 ping -c 5 10.0.2.3
+h50 ping -c 5 10.0.1.2
+h50 ping -c 5 10.0.1.1
+
+#iperf
+h50 iperf -s &
+h00 iperf -c 10.0.2.3

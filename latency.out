@@ -1,0 +1,6 @@
+Starting latency tests...
+<h00>--<h40>:<Average RTT = 17.085 ms>
+<h00>--<h50>:<Average RTT = 33.272 ms>
+<h20>--<h30>:<Average RTT = 17.054 ms>
+<h60>--<h61>:<Average RTT = 17.101 ms>
+<h60>--<h70>:<Average RTT = 17.111 ms>

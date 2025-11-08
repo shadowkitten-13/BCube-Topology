@@ -1,0 +1,3 @@
+NXST_FLOW reply (xid=0x4):
+ cookie=0x0, duration=565.313s, table=0, n_packets=14, n_bytes=1204, idle_age=295, priority=100,in_port=1 actions=output:2
+ cookie=0x0, duration=560.650s, table=0, n_packets=14, n_bytes=1204, idle_age=278, priority=100,in_port=2 actions=output:1

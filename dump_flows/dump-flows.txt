@@ -1,0 +1,6 @@
+sh ovs-ofctl dump-flows s30 > S30
+sh ovs-ofctl dump-flows h40 > H40
+sh ovs-ofctl dump-flows s14 > S14
+sh ovs-ofctl dump-flows s12 > S12
+sh ovs-ofctl dump-flows s06 > S06
+sh ovs-ofctl dump-flows s16 > S16
